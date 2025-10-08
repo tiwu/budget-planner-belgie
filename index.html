@@ -1,326 +1,631 @@
 <!DOCTYPE html>
 <html lang="nl">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compleet Programma voor Budget Beheer - Belgische Gezinnen</title>
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  </head>
+  <body>
     <div id="app">
-        <!-- Navigation -->
-        <nav class="main-nav">
-            <div class="nav-content">
-                <div class="nav-brand">
-                    <h2>💰 Budget Beheer België</h2>
+      <!-- Navigation -->
+      <nav class="main-nav">
+        <div class="nav-content">
+          <div class="nav-brand">
+            <h2>💰 Budget Beheer België</h2>
+          </div>
+          <div class="nav-links">
+            <button class="nav-link active" data-page="welcome">Overzicht</button>
+            <button class="nav-link" data-page="phases">Fasen</button>
+            <button class="nav-link" data-page="tools">Tools</button>
+            <button class="nav-link" data-page="resources">Bronnen</button>
+            <button class="nav-link" data-page="progress">Voortgang</button>
+          </div>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Welcome Page -->
+        <section id="welcome-page" class="page active">
+          <div class="container">
+            <div class="hero-section">
+              <h1>Compleet Programma voor Budget Beheer van een Gezin in België</h1>
+              <p class="hero-subtitle">Stap voor stap naar financiële vrijheid</p>
+              <div class="hero-stats">
+                <div class="stat-card">
+                  <div class="stat-number">7</div>
+                  <div class="stat-label">Fasen</div>
                 </div>
-                <div class="nav-links">
-                    <button class="nav-link active" data-page="welcome">Overzicht</button>
-                    <button class="nav-link" data-page="phases">Fasen</button>
-                    <button class="nav-link" data-page="tools">Tools</button>
-                    <button class="nav-link" data-page="resources">Bronnen</button>
-                    <button class="nav-link" data-page="progress">Voortgang</button>
+                <div class="stat-card">
+                  <div class="stat-number">12+</div>
+                  <div class="stat-label">Tools</div>
                 </div>
+                <div class="stat-card">
+                  <div class="stat-number">100%</div>
+                  <div class="stat-label">Gratis</div>
+                </div>
+              </div>
             </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Welcome Page -->
-            <section id="welcome-page" class="page active">
-                <div class="container">
-                    <div class="hero-section">
-                        <h1>Compleet Programma voor Budget Beheer van een Gezin in België</h1>
-                        <p class="hero-subtitle">Stap voor stap naar financiële vrijheid</p>
-                        
-                        <div class="hero-stats">
-                            <div class="stat-card">
-                                <div class="stat-number">7</div>
-                                <div class="stat-label">Fasen</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-number">12+</div>
-                                <div class="stat-label">Tools</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-number">100%</div>
-                                <div class="stat-label">Gratis</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="program-overview">
-                        <h3>Waarom dit programma?</h3>
-                        <div class="benefits-grid">
-                            <div class="benefit-card">
-                                <div class="benefit-icon">📊</div>
-                                <h4>Volledig Inzicht</h4>
-                                <p>Krijg controle over alle inkomsten en uitgaven</p>
-                            </div>
-                            <div class="benefit-card">
-                                <div class="benefit-icon">💡</div>
-                                <h4>Bewezen Methoden</h4>
-                                <p>50/30/20 regel en andere effectieve budgetstrategieën</p>
-                            </div>
-                            <div class="benefit-card">
-                                <div class="benefit-icon">🏦</div>
-                                <h4>Belgisch Specifiek</h4>
-                                <p>Aangepast aan Belgische belastingen en bankproducten</p>
-                            </div>
-                            <div class="benefit-card">
-                                <div class="benefit-icon">📈</div>
-                                <h4>Vermogensopbouw</h4>
-                                <p>Leer beleggen met ETFs en bouw vermogen op</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="quick-actions">
-                        <h3>Start Nu</h3>
-                        <div class="action-cards">
-                            <div class="action-card">
-                                <h4>Deze Week</h4>
-                                <ul id="this-week-actions"></ul>
-                            </div>
-                            <div class="action-card">
-                                <h4>Eerste Maand</h4>
-                                <ul id="first-month-actions"></ul>
-                            </div>
-                        </div>
-                        <button class="btn btn--primary btn--lg" onclick="showPage('phases')">
-                            Begin met Fase 1
-                        </button>
-                    </div>
+            <div class="program-overview">
+              <h3>Waarom dit programma?</h3>
+              <div class="benefits-grid">
+                <div class="benefit-card">
+                  <div class="benefit-icon">📊</div>
+                  <h4>Volledig Inzicht</h4>
+                  <p>Krijg controle over alle inkomsten en uitgaven</p>
                 </div>
-            </section>
-
-            <!-- Phases Page -->
-            <section id="phases-page" class="page">
-                <div class="container">
-                    <h2>De 7 Fasen naar Financiële Vrijheid</h2>
-                    <div class="phases-progress">
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="overall-progress"></div>
-                        </div>
-                        <span class="progress-text" id="progress-text">0% voltooid</span>
-                    </div>
-
-                    <div class="phases-grid" id="phases-grid">
-                        <!-- Phases will be populated by JavaScript -->
-                    </div>
-
-                    <!-- Phase Detail Modal -->
-                    <div class="modal hidden" id="phase-modal">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h3 id="modal-phase-title"></h3>
-                                <button class="modal-close" onclick="closePhaseModal()">&times;</button>
-                            </div>
-                            <div class="modal-body">
-                                <p id="modal-phase-description"></p>
-                                
-                                <div class="phase-tabs">
-                                    <button class="tab-btn active" data-tab="steps">Stappen</button>
-                                    <button class="tab-btn" data-tab="tools">Tools</button>
-                                    <button class="tab-btn" data-tab="checklist">Checklist</button>
-                                </div>
-
-                                <div class="tab-content">
-                                    <div class="tab-pane active" id="steps-tab">
-                                        <ol id="phase-steps"></ol>
-                                    </div>
-                                    <div class="tab-pane" id="tools-tab">
-                                        <div id="phase-tools"></div>
-                                    </div>
-                                    <div class="tab-pane" id="checklist-tab">
-                                        <div id="phase-checklist"></div>
-                                    </div>
-                                </div>
-
-                                <div class="phase-navigation">
-                                    <button class="btn btn--outline" id="prev-phase-btn">← Vorige Fase</button>
-                                    <button class="btn btn--primary" id="next-phase-btn">Volgende Fase →</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">💡</div>
+                  <h4>Bewezen Methoden</h4>
+                  <p>50/30/20 regel en andere effectieve budgetstrategieën</p>
                 </div>
-            </section>
-
-            <!-- Tools Page -->
-            <section id="tools-page" class="page">
-                <div class="container">
-                    <h2>Interactieve Tools</h2>
-                    <div class="tools-grid">
-                        <div class="tool-card" data-tool="budget-calculator">
-                            <h4>50/30/20 Budget Calculator</h4>
-                            <p>Bereken je ideale budget verdeling</p>
-                            <button class="btn btn--primary">Openen</button>
-                        </div>
-                        <div class="tool-card" data-tool="emergency-fund">
-                            <h4>Noodfonds Calculator</h4>
-                            <p>Bepaal je benodigde noodfonds</p>
-                            <button class="btn btn--primary">Openen</button>
-                        </div>
-                        <div class="tool-card" data-tool="savings-goal">
-                            <h4>Spaardoelen Tracker</h4>
-                            <p>Track je spaardoelen en voortgang</p>
-                            <button class="btn btn--primary">Openen</button>
-                        </div>
-                        <div class="tool-card" data-tool="etf-portfolio">
-                            <h4>ETF Portfolio Builder</h4>
-                            <p>Bouw je beleggingsportfolio op</p>
-                            <button class="btn btn--primary">Openen</button>
-                        </div>
-                    </div>
-
-                    <!-- Tool Modals -->
-                    <div class="modal hidden" id="budget-calculator-modal">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h3>50/30/20 Budget Calculator</h3>
-                                <button class="modal-close" onclick="closeTool('budget-calculator')">&times;</button>
-                            </div>
-                            <div class="modal-body">
-                                <div class="calculator">
-                                    <div class="form-group">
-                                        <label class="form-label">Netto Maandinkomen (€)</label>
-                                        <input type="number" class="form-control" id="monthly-income" placeholder="3500">
-                                    </div>
-                                    <button class="btn btn--primary" onclick="calculateBudget()">Bereken</button>
-                                    
-                                    <div id="budget-results" class="calculator-results hidden">
-                                        <h4>Je Budget Verdeling:</h4>
-                                        <div class="budget-breakdown">
-                                            <div class="budget-item">
-                                                <span class="budget-category">Essentiële Kosten (50%)</span>
-                                                <span class="budget-amount" id="essential-amount"></span>
-                                            </div>
-                                            <div class="budget-item">
-                                                <span class="budget-category">Persoonlijke Uitgaven (30%)</span>
-                                                <span class="budget-amount" id="personal-amount"></span>
-                                            </div>
-                                            <div class="budget-item">
-                                                <span class="budget-category">Sparen & Beleggen (20%)</span>
-                                                <span class="budget-amount" id="savings-amount"></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal hidden" id="emergency-fund-modal">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h3>Noodfonds Calculator</h3>
-                                <button class="modal-close" onclick="closeTool('emergency-fund')">&times;</button>
-                            </div>
-                            <div class="modal-body">
-                                <div class="calculator">
-                                    <div class="form-group">
-                                        <label class="form-label">Maandelijkse Uitgaven (€)</label>
-                                        <input type="number" class="form-control" id="monthly-expenses" placeholder="2500">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Aantal Maanden Buffer</label>
-                                        <select class="form-control" id="buffer-months">
-                                            <option value="3">3 maanden (minimum)</option>
-                                            <option value="6" selected>6 maanden (aanbevolen)</option>
-                                            <option value="12">12 maanden (veilig)</option>
-                                        </select>
-                                    </div>
-                                    <button class="btn btn--primary" onclick="calculateEmergencyFund()">Bereken</button>
-                                    
-                                    <div id="emergency-results" class="calculator-results hidden">
-                                        <h4>Je Noodfonds:</h4>
-                                        <div class="emergency-breakdown">
-                                            <div class="emergency-item">
-                                                <span class="emergency-label">Benodig Bedrag:</span>
-                                                <span class="emergency-value" id="emergency-total"></span>
-                                            </div>
-                                            <div class="emergency-item">
-                                                <span class="emergency-label">Bij €100/maand:</span>
-                                                <span class="emergency-value" id="emergency-time"></span>
-                                            </div>
-                                        </div>
-                                        <div class="savings-banks">
-                                            <h5>Aanbevolen Spaarrekeningen:</h5>
-                                            <div id="banks-list"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">🏦</div>
+                  <h4>Belgisch Specifiek</h4>
+                  <p>Aangepast aan Belgische belastingen en bankproducten</p>
                 </div>
-            </section>
-
-            <!-- Resources Page -->
-            <section id="resources-page" class="page">
-                <div class="container">
-                    <h2>Bronnen & Educatie</h2>
-                    
-                    <div class="resources-sections">
-                        <div class="resource-section">
-                            <h3>🎧 Podcasts</h3>
-                            <div class="resource-list" id="podcasts-list"></div>
-                        </div>
-                        
-                        <div class="resource-section">
-                            <h3>🎥 Videos</h3>
-                            <div class="resource-list" id="videos-list"></div>
-                        </div>
-                        
-                        <div class="resource-section">
-                            <h3>🌐 Websites</h3>
-                            <div class="resource-list" id="websites-list"></div>
-                        </div>
-                    </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">📈</div>
+                  <h4>Vermogensopbouw</h4>
+                  <p>Leer beleggen met ETFs en bouw vermogen op</p>
                 </div>
-            </section>
-
-            <!-- Progress Page -->
-            <section id="progress-page" class="page">
-                <div class="container">
-                    <h2>Je Voortgang</h2>
-                    
-                    <div class="progress-overview">
-                        <div class="progress-card">
-                            <h3>Algemene Voortgang</h3>
-                            <div class="progress-circle">
-                                <div class="circle-progress" id="main-progress-circle">
-                                    <span id="main-progress-percent">0%</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="progress-stats">
-                            <div class="stat">
-                                <span class="stat-number" id="completed-phases">0</span>
-                                <span class="stat-label">Fasen Voltooid</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-number" id="completed-tasks">0</span>
-                                <span class="stat-label">Taken Afgerond</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="phases-progress-list" id="phases-progress-list">
-                        <!-- Progress items will be populated by JavaScript -->
-                    </div>
-
-                    <div class="progress-actions">
-                        <button class="btn btn--outline" onclick="resetProgress()">Reset Voortgang</button>
-                        <button class="btn btn--primary" onclick="exportProgress()">Exporteer Data</button>
-                    </div>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <h3>Start Nu</h3>
+              <div class="action-cards">
+                <div class="action-card">
+                  <h4>Deze Week</h4>
+                  <ul id="this-week-actions"></ul>
                 </div>
-            </section>
-        </main>
+                <div class="action-card">
+                  <h4>Eerste Maand</h4>
+                  <ul id="first-month-actions"></ul>
+                </div>
+              </div>
+              <button class="btn btn--primary btn--lg" onclick="showPage('phases')"> Begin met Fase 1 </button>
+            </div>
+          </div>
+        </section>
+        <!-- Phases Page -->
+        <section id="phases-page" class="page">
+          <div class="container">
+            <h2>De 7 Fasen naar Financiële Vrijheid</h2>
+            <div class="phases-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="overall-progress"></div>
+              </div>
+              <span class="progress-text" id="progress-text">0% voltooid</span>
+            </div>
+            <div class="phases-grid" id="phases-grid">
+              <!-- Phases will be populated by JavaScript -->
+            </div>
+            <!-- Phase Detail Modal -->
+            <div class="modal hidden" id="phase-modal">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h3 id="modal-phase-title"></h3>
+                  <button class="close-btn" onclick="app.closePhaseModal()">&times;</button>
+                </div>
+                <div class="modal-body modal-tabs">
+                  <p id="modal-phase-description"></p>
+                  <div class="phase-tabs">
+                    <button class="tab-btn active" data-tab="steps">Stappen</button>
+                    <button class="tab-btn" data-tab="tools">Tools</button>
+                    <button class="tab-btn" data-tab="checklist">Checklist</button>
+                  </div>
+                  <div class="tab-content">
+                    <div class="tab-pane active" id="steps-tab">
+                      <ol id="phase-steps"></ol>
+                    </div>
+                    <div class="tab-pane" id="tools-tab">
+                      <div id="phase-tools"></div>
+                    </div>
+                    <div class="tab-pane" id="checklist-tab">
+                      <div id="phase-checklist"></div>
+                    </div>
+                  </div>
+                  <div class="phase-navigation">
+                    <button class="btn btn--outline" id="prev-phase-btn">← Vorige Fase</button>
+                    <button class="btn btn--primary" id="next-phase-btn">Volgende Fase →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Tools Page -->
+        <section id="tools-page" class="page">
+          <div class="container">
+            <h2>Interactieve Tools</h2>
+            <div class="tools-grid">
+              <div class="tool-card" data-tool="budget-calculator-modal">
+                <h4>50/30/20 Budget Calculator</h4>
+                <p>Bereken je ideale budget verdeling</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="debt-calculator-modal">
+                <h4>Schuld Calculator</h4>
+                <p>Bereken je schuld-aflossing strategie</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="fire-calculator-modal">
+                <h4>FIRE Calculator</h4>
+                <p>Bereken je weg naar financiële onafhankelijkheid</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="savings-goal-modal">
+                <h4>Spaardoelen Calculator</h4>
+                <p>Plan je spaardoelen</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="etf-portfolio-modal">
+                <h4>ETF Portfolio Calculator</h4>
+                <p>Bereken je beleggingsresultaten</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="emergency-fund-modal">
+                <h4>Noodfonds Calculator</h4>
+                <p>Bereken je benodigde buffer</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="app-compare-modal">
+                <h4>App Vergelijking</h4>
+                <p>Vergelijk budget apps en tools</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+              <div class="tool-card" data-tool="etf-portfolio">
+                <h4>ETF Portfolio Builder</h4>
+                <p>Bouw je beleggingsportfolio op</p>
+                <button class="btn btn--primary">Openen</button>
+              </div>
+            </div>
+          </div>
+        </section>
+    <!-- Resources Page -->
+    <section id="resources-page" class="page">
+      <div class="container">
+        <h2>Bronnen & Educatie</h2>
+        <div class="resources-sections">
+          <div class="resource-section">
+            <h3>🎧 Podcasts</h3>
+            <div class="resource-list" id="podcasts-list"></div>
+          </div>
+          <div class="resource-section">
+            <h3>🎥 Videos</h3>
+            <div class="resource-list" id="videos-list"></div>
+          </div>
+          <div class="resource-section">
+            <h3>🌐 Websites</h3>
+            <div class="resource-list" id="websites-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Progress Page -->
+    <section id="progress-page" class="page">
+      <div class="container">
+        <h2>Je Voortgang</h2>
+        <div class="progress-overview">
+          <div class="progress-card">
+            <h3>Algemene Voortgang</h3>
+            <div class="progress-circle">
+              <div class="circle-progress" id="main-progress-circle">
+                <span id="main-progress-percent">0%</span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat">
+              <span class="stat-number" id="completed-phases">0</span>
+              <span class="stat-label">Fasen Voltooid</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" id="completed-tasks">0</span>
+              <span class="stat-label">Taken Afgerond</span>
+            </div>
+          </div>
+        </div>
+        <div class="phases-progress-list" id="phases-progress-list">
+          <!-- Progress items will be populated by JavaScript -->
+        </div>
+        <div class="progress-actions">
+          <button class="btn btn--outline" onclick="resetProgress()">Reset Voortgang</button>
+          <button class="btn btn--primary" onclick="exportProgress()">Exporteer Data</button>
+        </div>
+      </div>
+    </section>
+    </main>
     </div>
-
+    <!-- Calculator Modals -->
+    <!-- Budget Calculator Modal -->
+    <div id="budget-calculator-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Budget Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('budget-calculator-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="monthly-income">Maandelijks netto inkomen</label>
+              <input type="number" id="monthly-income" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="fixed-expenses">Vaste lasten</label>
+              <input type="number" id="fixed-expenses" min="0" step="50" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="savings-target">Gewenst spaarbedrag</label>
+              <input type="number" id="savings-target" min="0" step="50" placeholder="€">
+            </div>
+            <button class="btn btn--primary" id="calculate-budget">Bereken Budget</button>
+          </div>
+          <div id="budget-results" class="calculator-results hidden">
+            <h4>Jouw 50/30/20 Budget</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Vaste lasten (50%)</label>
+                <div id="budget-essentials" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Persoonlijk (30%)</label>
+                <div id="budget-personal" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Sparen (20%)</label>
+                <div id="budget-savings" class="result-value">€0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Emergency Fund Calculator Modal -->
+    <div id="emergency-fund-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Noodfonds Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('emergency-fund-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="monthly-expenses">Maandelijkse Uitgaven</label>
+              <input type="number" id="monthly-expenses" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="buffer-months">Gewenste buffer in maanden</label>
+              <input type="number" id="buffer-months" min="3" max="12" value="6" step="1">
+            </div>
+            <button class="btn btn--primary" id="calculate-emergency">Bereken Noodfonds</button>
+          </div>
+          <div id="emergency-fund-results" class="calculator-results hidden">
+            <h4>Resultaten</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Aanbevolen Noodfonds</label>
+                <div id="emergency-fund-amount" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Per Maand Sparen (6 maanden opbouw)</label>
+                <div id="monthly-savings-needed" class="result-value">€0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ETF Portfolio Calculator Modal -->
+    <div id="etf-portfolio-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>ETF Portfolio Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('etf-portfolio-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="etf-monthly-amount">Maandelijkse inleg</label>
+              <input type="number" id="etf-monthly-amount" min="0" step="10" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="etf-years">Looptijd (jaren)</label>
+              <input type="number" id="etf-years" min="1" max="50" placeholder="Jaren">
+            </div>
+            <div class="input-group">
+              <label for="etf-return">Verwacht rendement per jaar (%)</label>
+              <input type="number" id="etf-return" value="7" min="1" max="15" step="0.5" placeholder="%">
+            </div>
+            <button class="btn btn--primary" id="calculate-etf">Bereken</button>
+          </div>
+          <div id="etf-results" class="calculator-results hidden">
+            <h4>Resultaten</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Toekomstige waarde</label>
+                <div id="etf-future-value" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Totaal ingelegd</label>
+                <div id="etf-total-invested" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Rendement</label>
+                <div id="etf-total-return" class="result-value">€0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- FIRE Calculator Modal -->
+    <div id="fire-calculator-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>FIRE Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('fire-calculator-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="fire-current-age">Huidige leeftijd</label>
+              <input type="number" id="fire-current-age" min="18" max="80" placeholder="Jaren">
+            </div>
+            <div class="input-group">
+              <label for="fire-target-age">Gewenste FIRE leeftijd</label>
+              <input type="number" id="fire-target-age" min="30" max="80" placeholder="Jaren">
+            </div>
+            <div class="input-group">
+              <label for="fire-monthly-expenses">Gewenste maandelijkse uitgaven</label>
+              <input type="number" id="fire-monthly-expenses" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="fire-current-savings">Huidige spaargeld/investeringen</label>
+              <input type="number" id="fire-current-savings" min="0" step="1000" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="fire-monthly-savings">Maandelijkse spaarinleg</label>
+              <input type="number" id="fire-monthly-savings" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="fire-return-rate">Verwacht rendement (%)</label>
+              <input type="number" id="fire-return-rate" value="4" min="1" max="10" step="0.5" placeholder="%">
+            </div>
+            <button class="btn btn--primary" id="calculate-fire">Bereken FIRE Plan</button>
+          </div>
+          <div id="fire-results" class="calculator-results hidden">
+            <h4>Resultaten</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Benodigd vermogen</label>
+                <div id="fire-nest-egg" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Jaren tot FIRE</label>
+                <div id="fire-years-needed" class="result-value">0</div>
+              </div>
+              <div class="result-item">
+                <label>Haalbare FIRE leeftijd</label>
+                <div id="fire-achievable-age" class="result-value">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Savings Goal Calculator Modal -->
+    <div id="savings-goal-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Spaardoel Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('savings-goal-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="savings-target-amount">Doelbedrag</label>
+              <input type="number" id="savings-target-amount" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="savings-timeframe">Tijdsperiode (jaren)</label>
+              <input type="number" id="savings-timeframe" min="1" max="30" placeholder="Jaren">
+            </div>
+            <div class="input-group">
+              <label for="savings-current-amount">Huidig spaargeld</label>
+              <input type="number" id="savings-current-amount" min="0" step="100" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="savings-interest-rate">Spaarrente (%)</label>
+              <input type="number" id="savings-interest-rate" value="1" min="0" max="5" step="0.1" placeholder="%">
+            </div>
+            <button class="btn btn--primary" id="calculate-savings">Bereken</button>
+          </div>
+          <div id="savings-results" class="calculator-results hidden">
+            <h4>Resultaten</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Benodigde maandelijkse inleg</label>
+                <div id="savings-monthly-amount" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Totale rente</label>
+                <div id="savings-total-interest" class="result-value">€0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- App Compare Modal -->
+    <div id="app-compare-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Budget App Vergelijker</h3>
+          <button class="close-btn" onclick="app.closeTool('app-compare-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="app-filters">
+            <div class="input-group">
+              <label for="budget-monthly">Maximaal maandelijks budget</label>
+              <input type="number" id="budget-monthly" min="0" step="1" placeholder="€">
+            </div>
+            <div class="input-group">
+              <label for="feature-needs">Belangrijkste functies</label>
+              <select id="feature-needs" multiple>
+                <option value="automatic">Automatische synchronisatie</option>
+                <option value="categories">Aangepaste categorieën</option>
+                <option value="investments">Investeringen tracking</option>
+                <option value="bills">Rekeningen beheer</option>
+                <option value="reports">Uitgebreide rapportages</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" onclick="app.filterBudgetApps()">Filter Apps</button>
+          </div>
+          <div id="app-results">
+            <div class="app-card">
+              <div class="app-header">
+                <h4>WAKOSTA?!</h4>
+                <span class="price-tag">Gratis</span>
+              </div>
+              <div class="features-list">
+                <ul>
+                  <li>Belgische app</li>
+                  <li>Manuele invoer</li>
+                  <li>Basis categorieën</li>
+                  <li>Eenvoudige rapportages</li>
+                </ul>
+              </div>
+              <a href="https://www.wikifin.be/nl/tools-apps/wakosta" class="btn btn--outline" target="_blank">Meer Info</a>
+            </div>
+            <div class="app-card">
+              <div class="app-header">
+                <h4>YNAB</h4>
+                <span class="price-tag">€109/jaar</span>
+              </div>
+              <div class="features-list">
+                <ul>
+                  <li>Automatische synchronisatie</li>
+                  <li>Zero-based budgeting</li>
+                  <li>Uitgebreide rapportages</li>
+                  <li>Apps voor alle platforms</li>
+                </ul>
+              </div>
+              <a href="https://www.youneedabudget.com" class="btn btn--outline" target="_blank">Meer Info</a>
+            </div>
+            <div class="app-card">
+              <div class="app-header">
+                <h4>Money Lover</h4>
+                <span class="price-tag">Gratis / €49.99/jaar</span>
+              </div>
+              <div class="features-list">
+                <ul>
+                  <li>Basis features gratis</li>
+                  <li>Multi-currency ondersteuning</li>
+                  <li>Reisbudget planning</li>
+                  <li>Spaar doelen tracking</li>
+                </ul>
+              </div>
+              <a href="https://moneylover.me" class="btn btn--outline" target="_blank">Meer Info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Debt Calculator Modal -->
+    <div id="debt-calculator-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Schuld Calculator</h3>
+          <button class="close-btn" onclick="app.closeTool('debt-calculator-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calculator-form">
+            <div class="debt-list" id="debt-list">
+              <div class="debt-item">
+                <div class="input-group">
+                  <label>Schuld naam</label>
+                  <input type="text" class="debt-name" placeholder="bijv. Creditcard">
+                </div>
+                <div class="input-group">
+                  <label>Openstaand bedrag</label>
+                  <input type="number" class="debt-amount" min="0" step="100" placeholder="€">
+                </div>
+                <div class="input-group">
+                  <label>Jaarlijkse rente (%)</label>
+                  <input type="number" class="debt-rate" min="0" max="30" step="0.1" placeholder="%">
+                </div>
+                <div class="input-group">
+                  <label>Minimale maandelijkse aflossing</label>
+                  <input type="number" class="debt-payment" min="0" step="10" placeholder="€">
+                </div>
+              </div>
+            </div>
+            <button class="btn btn--outline" onclick="app.addDebtItem()">+ Schuld Toevoegen</button>
+            <div class="input-group">
+              <label for="extra-payment">Extra maandelijkse aflossing</label>
+              <input type="number" id="extra-payment" min="0" step="10" placeholder="€">
+            </div>
+            <div class="method-select">
+              <div class="method-info">
+                <h4>Kies je aflosmethode:</h4>
+                <div class="method-description">
+                  <label>
+                    <input type="radio" name="debt-method" value="snowball" checked>
+                    <div class="method-details">
+                      <h5>Sneeuwbal Methode</h5>
+                      <p>Begin met de kleinste schuld eerst. Dit geeft sneller resultaat dat je kunt zien en motiveert je om door te gaan. Psychologisch effectief, maar mogelijk iets duurder door hogere rente op langere termijn.</p>
+                    </div>
+                  </label>
+                  <label>
+                    <input type="radio" name="debt-method" value="avalanche">
+                    <div class="method-details">
+                      <h5>Lawine Methode</h5>
+                      <p>Begin met de schuld met de hoogste rente. Dit bespaart het meeste geld aan rente op lange termijn, maar het kan langer duren voordat je de eerste schuld hebt afbetaald.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn--primary" id="calculate-debt">Bereken Aflossing</button>
+          </div>
+          <div id="debt-results" class="calculator-results hidden">
+            <h4>Aflossingsplan</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <label>Totale schuld</label>
+                <div id="total-debt" class="result-value">€0</div>
+              </div>
+              <div class="result-item">
+                <label>Tijd tot schuldenvrij</label>
+                <div id="debt-free-time" class="result-value">0 maanden</div>
+              </div>
+            </div>
+            <div class="method-comparison">
+              <div class="comparison-item">
+                <h5>Gekozen methode</h5>
+                <div id="chosen-method-interest" class="result-value">€0</div>
+                <div class="method-label">Te betalen rente</div>
+              </div>
+              <div class="comparison-item alternative">
+                <h5>Alternative methode</h5>
+                <div id="alternative-method-interest" class="result-value">€0</div>
+                <div class="method-label">Te betalen rente</div>
+                <div id="interest-savings" class="savings-label"></div>
+              </div>
+            </div>
+            <div class="timeline-header">
+              <h5>Aflosschema per 6 maanden</h5>
+              <p>Grafiek toont het resterende schuldbedrag over tijd</p>
+            </div>
+            <div id="payoff-schedule" class="payoff-timeline">
+              <!-- Will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="src/calculators.js"></script>
     <script src="app.js"></script>
-</body>
+  </body>
 </html>

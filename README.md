@@ -1,8 +1,10 @@
 # Budget Beheer België
 
-**Compleet Programma voor Budget Beheer van een Gezin in België**
+![CI](https://github.com/tiwu/budget-planner-belgie/actions/workflows/playwright.yml/badge.svg)
 
-Dit is een open source webapplicatie die Belgische gezinnen helpt hun financiën te beheren, met een gestructureerd 7-fasenplan, interactieve tools, en relevante bronnen.
+Compleet Programma voor Budget Beheer van een Gezin in België
+
+Dit is een open source webapplicatie die Belgische gezinnen helpt hun financiën te beheren, met een gestructureerd 7-fasenplan, interactieve tools en relevante bronnen.
 
 ## Functionaliteit
 
@@ -40,7 +42,8 @@ Dit is een open source webapplicatie die Belgische gezinnen helpt hun financiën
 
 ### Lokale ontwikkeling
 
-1. **Clonen**
+1. Clonen
+
    ```bash
    git clone <repo-url>
    cd budget-planner-belgie

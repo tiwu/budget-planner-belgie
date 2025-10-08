@@ -1,391 +1,249 @@
 // Belgian Budget Management Application
 class BudgetApp {
+    showPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        // Show the selected page
+        const page = document.getElementById(`${pageId}-page`);
+        if (page) {
+            page.classList.add('active');
+        }
+        // Update nav-link active state
+        document.querySelectorAll('.nav-link').forEach(btn => {
+            if (btn.dataset.page === pageId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        // Render dynamic content if needed
+        if (pageId === 'tools') {
+            this.renderTools();
+        } else if (pageId === 'resources') {
+            this.renderResources();
+        } else if (pageId === 'progress') {
+            this.renderProgress();
+            this.updateProgress();
+        } else if (pageId === 'phases') {
+            if (typeof this.renderPhases === 'function') this.renderPhases();
+        }
+    }
     constructor() {
         this.currentPhase = 1;
         this.completedPhases = this.getCompletedPhases();
-        this.phaseData = this.getProgramData();
-        this.init();
-    }
 
-    init() {
-        this.setupNavigation();
-        this.setupModals();
-        this.renderWelcomePage();
-        this.renderPhases();
-        this.renderTools();
-        this.renderResources();
-        this.renderProgress();
-        this.updateProgress();
-    }
-
-    getProgramData() {
-        return {
-            "title": "Compleet Programma voor Budget Beheer van een Gezin in België",
-            "subtitle": "Stap voor stap naar financiële vrijheid",
-            "phases": [
-                {
-                    "id": 1,
-                    "title": "Fase 1: Inzicht in Inkomsten en Uitgaven",
-                    "description": "Krijg volledig overzicht van je financiële situatie",
-                    "steps": [
-                        "Administratie ordenen",
-                        "Inkomsten in kaart brengen", 
-                        "Uitgaven categoriseren",
-                        "6-maanden uitgavenanalyse"
-                    ],
-                    "tools": ["Uitgaven Calculator", "Inkomen Tracker"],
-                    "tips": [
-                        "Gebruik digitale mappen voor documenten",
-                        "Bereken gemiddeld maandinkomen over 12 maanden",
-                        "Categoriseer alle uitgaven in vaste en variabele kosten"
-                    ]
-                },
-                {
-                    "id": 2,
-                    "title": "Fase 2: Budget Opstellen en Beheersen", 
-                    "description": "Implementeer bewezen budgetmethoden",
-                    "steps": [
-                        "50/30/20 regel toepassen",
-                        "Envelop-methode of zero-based budgeting",
-                        "Uitgaven beheersen",
-                        "Impulsaankopen voorkomen"
-                    ],
-                    "tools": ["50/30/20 Calculator", "Budget Planner"],
-                    "tips": [
-                        "50% essentiële kosten, 30% persoonlijk, 20% sparen",
-                        "Wachttijd: 24u voor €50+, 1 week voor €200+",
-                        "Vergelijk jaarlijks: energie, verzekeringen, telecom"
-                    ]
-                },
-                {
-                    "id": 3,
-                    "title": "Fase 3: Spaar Buffer en Noodfonds",
-                    "description": "Bouw een sterke financiële basis op",
-                    "steps": [
-                        "Noodfonds opbouwen (3-6 maanden uitgaven)",
-                        "Beste spaarrekening kiezen",
-                        "Automatisch sparen instellen",
-                        "Belastingvoordelen benutten"
-                    ],
-                    "tools": ["Noodfonds Calculator", "Spaarrente Vergelijker"],
-                    "tips": [
-                        "Eerste €1.050 rente per jaar is belastingvrij",
-                        "Begin met €100/maand automatisch sparen",
-                        "Betaal jezelf eerst na loondag"
-                    ]
-                },
-                {
-                    "id": 4,
-                    "title": "Fase 4: Beleggen en Vermogensopbouw",
-                    "description": "Start met langetermijn vermogensopbouw",
-                    "steps": [
-                        "ETF beleggen leren",
-                        "Broker kiezen (DEGIRO aanbevolen)",
-                        "Portfolio samenstellen",
-                        "Maandelijks beleggen starten"
-                    ],
-                    "tools": ["ETF Portfolio Builder", "Rendement Calculator"],
-                    "tips": [
-                        "Accumulerende ETFs vermijden 30% dividendbelasting",
-                        "Start vanaf €50-100 per maand",
-                        "DEGIRO kernselectie: €1 transactiekosten"
-                    ]
-                },
-                {
-                    "id": 5,
-                    "title": "Fase 5: Tools en Apps",
-                    "description": "Gebruik technologie voor betere controle",
-                    "steps": [
-                        "Budget app kiezen",
-                        "Automatisering instellen",
-                        "Tracking systeem opzetten",
-                        "Rapportage routine creëren"
-                    ],
-                    "tools": ["App Vergelijker"],
-                    "tips": [
-                        "WAKOSTA?! is gratis en Belgisch",
-                        "YNAB kost €109/jaar maar is zeer uitgebreid",
-                        "Money Lover heeft goede gratis versie"
-                    ]
-                },
-                {
-                    "id": 6,
-                    "title": "Fase 6: Schulden Voorkomen en Afbouwen",
-                    "description": "Bereik schuldenvrije status",
-                    "steps": [
-                        "Schulden inventariseren",
-                        "Afbetalingstrategie kiezen",
-                        "Preventie implementeren",
-                        "Professionele hulp zoeken indien nodig"
-                    ],
-                    "tools": ["Schuld Calculator", "Afbetaling Planner"],
-                    "tips": [
-                        "Sneeuwbal methode: kleinste schuld eerst",
-                        "Avalanche methode: hoogste rente eerst",
-                        "Voorkom nieuwe schulden tijdens afbetaling"
-                    ]
-                },
-                {
-                    "id": 7,
-                    "title": "Fase 7: Langetermijn Planning",
-                    "description": "Plan voor financiële onafhankelijkheid",
-                    "steps": [
-                        "Levensdoelen bepalen",
-                        "Inflatiebescherming",
-                        "Belastingoptimalisatie",
-                        "Estate planning"
-                    ],
-                    "tools": ["FIRE Calculator", "Pensioen Planner"],
-                    "tips": [
-                        "Pensioensparen: €1.310 aftrek (2024)",
-                        "Langetermijnsparen: tot €2.560 aftrek",
-                        "Reële activa voor inflatiebescherming"
-                    ]
+        // Prefer program data provided via getProgramData() (from src/programData.js)
+        try {
+            if (typeof window !== 'undefined' && typeof window.getProgramData === 'function') {
+                this.phaseData = window.getProgramData();
+            } else if (typeof require === 'function') {
+                // Node environment (for unit tests)
+                try {
+                    const pd = require('./src/programData');
+                    if (pd && typeof pd.getProgramData === 'function') {
+                        this.phaseData = pd.getProgramData();
+                    }
+                } catch (e) {
+                    // ignore, will fall back
                 }
-            ],
-            "resources": {
-                "podcasts": [
-                    {"name": "Money Time (VRT MAX)", "url": "https://www.vrt.be/vrtmax/podcasts/vrt-max/m/money-time/"},
-                    {"name": "Fintastisch", "url": "https://podcasts.apple.com/be/podcast/fintastisch/id1720232418"},
-                    {"name": "Vrolijke Vrekken", "url": "https://podcasts.apple.com/be/podcast/vrolijke-vrekken/id1670514979"},
-                    {"name": "Geldwijs & Oog in Oog", "url": "https://www.crelan.be/nl/particulieren/podcasts"}
-                ],
-                "videos": [
-                    {"name": "Budgetteren - Een begroting maken", "url": "https://www.youtube.com/watch?v=SXlMK_RPyRw"},
-                    {"name": "Van €0 naar €100.000", "url": "https://www.youtube.com/watch?v=LUbkpkk1rbw"}
-                ],
-                "websites": [
-                    {"name": "Curvo - Beste spaarrekening België", "url": "https://curvo.eu/nl/artikel/beste-spaarrekening-belgie"},
-                    {"name": "Curvo - Beste ETF's België", "url": "https://curvo.eu/nl/artikel/beste-etf-belgie"},
-                    {"name": "DEGIRO Kernselectie", "url": "https://www.degiro.nl/tarieven/etf-kernselectie"}
-                ]
-            },
-            "immediate_actions": {
-                "this_week": [
-                    "Download bankafschriften laatste 6 maanden",
-                    "Maak lijst van alle inkomsten en uitgaven", 
-                    "Installeer budget app",
-                    "Open hoogrentende spaarrekening"
-                ],
-                "first_month": [
-                    "Implementeer 50/30/20 budget",
-                    "Start €100/maand noodfonds sparen",
-                    "Evalueer en schrap onnodige abonnementen",
-                    "Begin uitgaven dagelijks bij te houden"
-                ]
-            },
-            "banks": [
-                {"name": "VDK Bank Ritme", "rate": "2.85%", "limit": "€500/maand"},
-                {"name": "Belfius Flow", "rate": "2.60%", "limit": "€600/maand"},
-                {"name": "MeDirect Essential", "rate": "1.30%", "limit": "€25.000"}
-            ]
-        };
-    }
-
-    setupNavigation() {
-        const navLinks = document.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const page = e.target.dataset.page;
-                this.showPage(page);
-                
-                // Update active nav link
-                navLinks.forEach(l => l.classList.remove('active'));
-                e.target.classList.add('active');
-            });
-        });
-    }
-
-    showPage(pageId) {
-        const pages = document.querySelectorAll('.page');
-        pages.forEach(page => page.classList.remove('active'));
-        
-        const targetPage = document.getElementById(`${pageId}-page`);
-        if (targetPage) {
-            targetPage.classList.add('active');
-        }
-    }
-
-    setupModals() {
-        // Phase modal setup
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal')) {
-                this.closeAllModals();
             }
-        });
-
-        // Tool card clicks
-        document.querySelectorAll('.tool-card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                const tool = card.dataset.tool;
-                if (tool) {
-                    this.openTool(tool);
-                }
-            });
-        });
-
-        // Tab switching
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('tab-btn')) {
-                const tabId = e.target.dataset.tab;
-                this.switchTab(tabId);
-            }
-        });
-    }
-
-    switchTab(tabId) {
-        // Remove active from all tabs and panes
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
-        
-        // Add active to clicked tab and corresponding pane
-        event.target.classList.add('active');
-        document.getElementById(`${tabId}-tab`).classList.add('active');
-    }
-
-    renderWelcomePage() {
-        // Render immediate actions
-        const thisWeekList = document.getElementById('this-week-actions');
-        const firstMonthList = document.getElementById('first-month-actions');
-        
-        if (thisWeekList && this.phaseData.immediate_actions.this_week) {
-            thisWeekList.innerHTML = this.phaseData.immediate_actions.this_week
-                .map(action => `<li>${action}</li>`)
-                .join('');
+        } catch (e) {
+            // ignore and fall back
         }
-        
-        if (firstMonthList && this.phaseData.immediate_actions.first_month) {
-            firstMonthList.innerHTML = this.phaseData.immediate_actions.first_month
-                .map(action => `<li>${action}</li>`)
-                .join('');
+
+        // Fallback default data if none provided
+        if (!this.phaseData) {
+            this.phaseData = {
+                phases: Array.from({ length: 7 }).map((_, i) => ({
+                    id: i + 1,
+                    title: `Fase ${i + 1}`,
+                    description: `Beschrijving van fase ${i + 1}`,
+                    steps: [`Stap 1 voor fase ${i + 1}`, `Stap 2 voor fase ${i + 1}`],
+                    tools: []
+                })),
+                resources: { podcasts: [], videos: [], websites: [] },
+                banks: []
+            };
         }
     }
 
     renderPhases() {
-        const phasesGrid = document.getElementById('phases-grid');
-        if (!phasesGrid) return;
+        const grid = document.getElementById('phases-grid');
+        if (!grid) return;
+        grid.innerHTML = this.phaseData.phases.map(phase => `
+            <div class="phase-card" data-phase-id="${phase.id}">
+                <h4>${phase.title}</h4>
+                <p>${phase.description}</p>
+                <button class="btn btn--outline open-phase" data-phase-id="${phase.id}">Open</button>
+            </div>
+        `).join('');
 
-        phasesGrid.innerHTML = this.phaseData.phases.map(phase => {
-            const isCompleted = this.completedPhases.includes(phase.id);
-            return `
-                <div class="phase-card ${isCompleted ? 'completed' : ''}" onclick="app.openPhaseModal(${phase.id})">
-                    <div class="phase-number">${phase.id}</div>
-                    <h4>${phase.title}</h4>
-                    <p>${phase.description}</p>
-                    ${isCompleted ? '<div class="completion-badge">Voltooid</div>' : ''}
-                </div>
-            `;
-        }).join('');
+        // Bind open buttons
+        grid.querySelectorAll('.open-phase').forEach(btn => {
+            btn.addEventListener('click', () => this.openPhaseModal(parseInt(btn.dataset.phaseId)));
+        });
     }
 
     openPhaseModal(phaseId) {
         const phase = this.phaseData.phases.find(p => p.id === phaseId);
         if (!phase) return;
+        this.currentPhase = phaseId;
+        const modal = document.getElementById('phase-modal');
+        if (!modal) return;
+        const titleEl = document.getElementById('modal-phase-title');
+        const descEl = document.getElementById('modal-phase-description');
+        const stepsEl = document.getElementById('phase-steps');
+        const toolsEl = document.getElementById('phase-tools');
+        const checklistEl = document.getElementById('phase-checklist');
 
-        document.getElementById('modal-phase-title').textContent = phase.title;
-        document.getElementById('modal-phase-description').textContent = phase.description;
-        
-        // Render steps
-        const stepsList = document.getElementById('phase-steps');
-        stepsList.innerHTML = phase.steps.map(step => `<li>${step}</li>`).join('');
-        
-        // Render tools
-        const toolsDiv = document.getElementById('phase-tools');
-        toolsDiv.innerHTML = phase.tools.map(tool => 
-            `<div class="tool-item">
-                <button class="btn btn--outline" onclick="app.openToolFromPhase('${tool}')">${tool}</button>
-            </div>`
-        ).join('');
-        
-        // Render checklist
-        const checklistDiv = document.getElementById('phase-checklist');
-        const isCompleted = this.completedPhases.includes(phaseId);
-        checklistDiv.innerHTML = `
-            <div class="checklist-item">
-                <label class="checklist-label">
-                    <input type="checkbox" ${isCompleted ? 'checked' : ''} 
-                           onchange="app.togglePhaseCompletion(${phaseId}, this.checked)">
-                    <span>Fase ${phaseId} voltooien</span>
-                </label>
-            </div>
-            <div class="phase-tips">
-                <h5>Tips:</h5>
-                <ul>
-                    ${phase.tips.map(tip => `<li>${tip}</li>`).join('')}
-                </ul>
-            </div>
-        `;
+        if (titleEl) titleEl.textContent = phase.title;
+        if (descEl) descEl.textContent = phase.description;
+        if (stepsEl) stepsEl.innerHTML = phase.steps.map(s => `<li>${s}</li>`).join('');
+        if (toolsEl) toolsEl.innerHTML = (phase.tools || []).map(t => `<div>${t}</div>`).join('');
+        if (checklistEl) checklistEl.innerHTML = '';
 
-        // Setup navigation buttons
-        const prevBtn = document.getElementById('prev-phase-btn');
-        const nextBtn = document.getElementById('next-phase-btn');
-        
-        prevBtn.style.display = phaseId === 1 ? 'none' : 'block';
-        nextBtn.style.display = phaseId === 7 ? 'none' : 'block';
-        
-        prevBtn.onclick = () => this.openPhaseModal(phaseId - 1);
-        nextBtn.onclick = () => this.openPhaseModal(phaseId + 1);
-
-        document.getElementById('phase-modal').classList.remove('hidden');
+        modal.classList.remove('hidden');
     }
 
     closePhaseModal() {
-        document.getElementById('phase-modal').classList.add('hidden');
+        const modal = document.getElementById('phase-modal');
+        if (modal) modal.classList.add('hidden');
     }
 
-    togglePhaseCompletion(phaseId, completed) {
-        if (completed) {
-            if (!this.completedPhases.includes(phaseId)) {
-                this.completedPhases.push(phaseId);
-            }
-        } else {
-            this.completedPhases = this.completedPhases.filter(id => id !== phaseId);
-        }
-        
-        this.saveCompletedPhases();
-        this.renderPhases();
-        this.updateProgress();
-        this.renderProgress();
-    }
+    // --- Calculator Methods (merged from calculator-methods.js, deduplicated) ---
+    // (All duplicate and misplaced code removed. Only valid, deduplicated methods remain below.)
 
     renderTools() {
-        // Tools are already in HTML, just need to setup event listeners
+        const toolsPage = document.getElementById('tools-page');
+        toolsPage.innerHTML = `
+            <div class="container">
+                <h2>Financiële Tools</h2>
+                <div class="tool-search">
+                    <input type="text" id="tool-search" placeholder="Zoek tools..." 
+                           onkeyup="app.searchTools(this.value)">
+                </div>
+                <div class="tool-grid">
+                    <div class="tool-category">
+                        <h3>Budget & Uitgaven</h3>
+                        <div class="tool-cards">
+                            <div class="tool-card" data-tool="budget-calculator-modal">
+                                <h4>Budget Calculator</h4>
+                                <p>Krijg inzicht in je uitgavenpatroon met de 50/30/20 methode</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                            <div class="tool-card" data-tool="emergency-fund-modal">
+                                <h4>Noodfonds Calculator</h4>
+                                <p>Bereken hoeveel buffer je nodig hebt voor onverwachte uitgaven</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-category">
+                        <h3>Sparen & Investeren</h3>
+                        <div class="tool-cards">
+                            <div class="tool-card" data-tool="savings-goal-modal">
+                                <h4>Spaardoel Calculator</h4>
+                                <p>Plan je spaardoelen en bereken hoeveel je moet sparen</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                            <div class="tool-card" data-tool="etf-portfolio-modal">
+                                <h4>ETF Portfolio Calculator</h4>
+                                <p>Bereken de groei van je ETF investeringen</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-category">
+                        <h3>Schuld & Aflossing</h3>
+                                <div class="tool-cards">
+                                <div class="tool-card" data-tool="debt-calculator-modal">
+                                    <h4>Schuld Calculator</h4>
+                                    <p>Bereken je optimale aflossingstrategie met sneeuwbal of lawine methode</p>
+                                    <button class="btn btn--primary">Start Tool</button>
+                                </div>
+                        </div>
+                    <div class="tool-category">
+                        <h3>FIRE & Pensioen</h3>
+                        <div class="tool-cards">
+                            <div class="tool-card" data-tool="fire-calculator-modal">
+                                <h4>FIRE Calculator</h4>
+                                <p>Plan je weg naar financiële onafhankelijkheid</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-category">
+                        <h3>Apps & Vergelijking</h3>
+                        <div class="tool-cards">
+                            <div class="tool-card" data-tool="app-compare-modal">
+                                <h4>Budget App Vergelijker</h4>
+                                <p>Vind de beste budgettering apps voor jouw situatie</p>
+                                <button class="btn btn--primary">Start Tool</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Setup event listeners for tool cards
         const toolCards = document.querySelectorAll('.tool-card');
         toolCards.forEach(card => {
-            const button = card.querySelector('.btn');
-            if (button) {
-                button.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const toolName = card.dataset.tool;
-                    this.openTool(toolName);
-                });
-            }
+            card.addEventListener('click', (e) => {
+                const toolName = card.dataset.tool;
+                this.openTool(toolName);
+            });
         });
     }
 
     openTool(toolName) {
-        const modal = document.getElementById(`${toolName}-modal`);
-        if (modal) {
-            modal.classList.remove('hidden');
+        // Close any open modals first
+        this.closeAllModals();
+
+        const modal = document.getElementById(toolName);
+        if (!modal) {
+            console.error(`Tool modal ${toolName} not found`);
+            return;
         }
+        
+        // Clear any previous results
+        const results = modal.querySelector('.calculator-results');
+        if (results) {
+            results.classList.add('hidden');
+        }
+        
+        // Clear input fields
+        const inputs = modal.querySelectorAll('input');
+        inputs.forEach(input => {
+            if (input.type === 'number' && input.hasAttribute('value')) {
+                // Keep default values if specified
+                return;
+            }
+            input.value = '';
+        });
+
+        // Show the modal
+        modal.classList.remove('hidden');
     }
 
     openToolFromPhase(toolName) {
         // Map phase tool names to actual tool modals
         const toolMap = {
-            'Uitgaven Calculator': 'budget-calculator',
-            'Inkomen Tracker': 'budget-calculator',
-            '50/30/20 Calculator': 'budget-calculator',
-            'Budget Planner': 'budget-calculator',
-            'Noodfonds Calculator': 'emergency-fund',
-            'Spaarrente Vergelijker': 'emergency-fund',
-            'ETF Portfolio Builder': 'etf-portfolio',
-            'Rendement Calculator': 'etf-portfolio',
-            'App Vergelijker': 'savings-goal',
-            'Schuld Calculator': 'savings-goal',
-            'Afbetaling Planner': 'savings-goal',
-            'FIRE Calculator': 'etf-portfolio',
-            'Pensioen Planner': 'etf-portfolio'
+            'Uitgaven Calculator': 'budget-calculator-modal',
+            'Inkomen Tracker': 'budget-calculator-modal',
+            '50/30/20 Calculator': 'budget-calculator-modal',
+            'Budget Planner': 'budget-calculator-modal',
+            'Noodfonds Calculator': 'savings-goal-modal',
+            'Spaarrente Vergelijker': 'savings-goal-modal',
+            'ETF Portfolio Builder': 'etf-portfolio-modal',
+            'Rendement Calculator': 'etf-portfolio-modal',
+            'App Vergelijker': 'app-compare-modal',
+            'Schuld Calculator': 'debt-calculator-modal',
+            'Afbetaling Planner': 'debt-calculator-modal',
+            'FIRE Calculator': 'fire-calculator-modal',
+            'Pensioen Planner': 'fire-calculator-modal'
         };
         
         const actualTool = toolMap[toolName] || 'budget-calculator';
@@ -393,7 +251,18 @@ class BudgetApp {
     }
 
     closeTool(toolName) {
-        const modal = document.getElementById(`${toolName}-modal`);
+        if (!toolName) return;
+        // Accept either the id (e.g. 'budget-calculator-modal') or the base name ('budget-calculator')
+        let modal = document.getElementById(toolName);
+        if (!modal) {
+            // try with suffix
+            modal = document.getElementById(`${toolName}-modal`);
+        }
+        if (!modal && toolName.endsWith('-modal')) {
+            // try removing suffix
+            const base = toolName.replace(/-modal$/, '');
+            modal = document.getElementById(base) || document.getElementById(`${base}-modal`);
+        }
         if (modal) {
             modal.classList.add('hidden');
         }
@@ -405,35 +274,32 @@ class BudgetApp {
         });
     }
 
-    calculateBudget() {
-        const incomeInput = document.getElementById('monthly-income');
-        if (!incomeInput) {
-            console.error('Income input not found');
-            return;
-        }
+    // calculateEmergencyFund is implemented once below (keeps canonical IDs used in HTML)
 
-        const income = parseFloat(incomeInput.value);
-        if (!income || income <= 0) {
+    calculateBudget() {
+        const monthlyIncome = parseFloat(document.getElementById('monthly-income')?.value);
+        if (!monthlyIncome || monthlyIncome <= 0) {
             alert('Voer een geldig maandinkomen in');
             return;
         }
 
-        const essential = Math.round(income * 0.5);
-        const personal = Math.round(income * 0.3);
-        const savings = Math.round(income * 0.2);
+        // Prefer the pure function if available
+        const calc = (window && window.Calculators && window.Calculators.calculateBudgetSplit)
+            ? window.Calculators.calculateBudgetSplit
+            : (val) => ({ essentials: Math.round(val * 0.5), personal: Math.round(val * 0.3), savings: Math.round(val * 0.2) });
 
-        const essentialElement = document.getElementById('essential-amount');
-        const personalElement = document.getElementById('personal-amount');
-        const savingsElement = document.getElementById('savings-amount');
-        const resultsElement = document.getElementById('budget-results');
+        const { essentials, personal, savings } = calc(monthlyIncome);
 
-        if (essentialElement) essentialElement.textContent = `€${essential}`;
-        if (personalElement) personalElement.textContent = `€${personal}`;
-        if (savingsElement) savingsElement.textContent = `€${savings}`;
+        // Update canonical result elements
+        const essentialsEl = document.getElementById('budget-essentials');
+        const personalEl = document.getElementById('budget-personal');
+        const savingsEl = document.getElementById('budget-savings');
+        if (essentialsEl) essentialsEl.textContent = '€' + essentials.toLocaleString('nl-BE');
+        if (personalEl) personalEl.textContent = '€' + personal.toLocaleString('nl-BE');
+        if (savingsEl) savingsEl.textContent = '€' + savings.toLocaleString('nl-BE');
 
-        if (resultsElement) {
-            resultsElement.classList.remove('hidden');
-        }
+        const results = document.getElementById('budget-results');
+        if (results) results.classList.remove('hidden');
     }
 
     calculateEmergencyFund() {
@@ -453,33 +319,209 @@ class BudgetApp {
             return;
         }
 
-        const total = expenses * months;
-        const timeMonths = Math.ceil(total / 100);
+        const calc = (window && window.Calculators && window.Calculators.calculateEmergencyFund)
+            ? window.Calculators.calculateEmergencyFund
+            : (e, m) => ({ total: Math.round(e * m), monthly: Math.ceil((e * m) / 6) });
 
-        const totalElement = document.getElementById('emergency-total');
-        const timeElement = document.getElementById('emergency-time');
-        const banksListElement = document.getElementById('banks-list');
-        const resultsElement = document.getElementById('emergency-results');
+        const { total, monthly } = calc(expenses, months, 6);
 
-        if (totalElement) totalElement.textContent = `€${total.toLocaleString()}`;
-        if (timeElement) timeElement.textContent = `${timeMonths} maanden`;
+        const totalElement = document.getElementById('emergency-fund-amount');
+        const monthlyElement = document.getElementById('monthly-savings-needed');
+        const resultsElement = document.getElementById('emergency-fund-results');
 
-        // Render banks
-        if (banksListElement) {
-            banksListElement.innerHTML = this.phaseData.banks.map(bank => 
-                `<div class="bank-item">
-                    <div class="bank-info">
-                        <div class="bank-name">${bank.name}</div>
-                        <div class="bank-limit">${bank.limit}</div>
-                    </div>
-                    <div class="bank-rate">${bank.rate}</div>
-                </div>`
-            ).join('');
+        if (totalElement) totalElement.textContent = `€${total.toLocaleString('nl-BE')}`;
+        if (monthlyElement) monthlyElement.textContent = `€${monthly.toLocaleString('nl-BE')}`;
+        if (resultsElement) resultsElement.classList.remove('hidden');
+    }
+
+    calculateETFPortfolio() {
+        const monthlyInvestment = parseFloat(document.getElementById('etf-monthly-amount').value) || 0;
+        const years = parseInt(document.getElementById('etf-years').value) || 0;
+        const expectedReturn = parseFloat(document.getElementById('etf-return').value) || 7; // Default 7%
+
+        if (!monthlyInvestment || !years) {
+            alert('Voer geldige bedragen in voor maandelijkse inleg en looptijd');
+            return;
+        }
+        // Prefer the pure function from src/calculators.js (browser or Node)
+        let futureValue = 0, totalInvested = 0, returns = 0;
+        if (typeof window !== 'undefined' && window.Calculators && typeof window.Calculators.calculateETFFuture === 'function') {
+            const res = window.Calculators.calculateETFFuture(monthlyInvestment, years, expectedReturn);
+            futureValue = res.futureValue || 0;
+            totalInvested = res.totalInvested || 0;
+            returns = res.returns || 0;
+        } else if (typeof require === 'function') {
+            try {
+                const calc = require('./src/calculators');
+                if (calc && typeof calc.calculateETFFuture === 'function') {
+                    const res = calc.calculateETFFuture(monthlyInvestment, years, expectedReturn);
+                    futureValue = res.futureValue || 0;
+                    totalInvested = res.totalInvested || 0;
+                    returns = res.returns || 0;
+                }
+            } catch (e) {
+                // fallback to minimal defensive behavior below
+            }
         }
 
-        if (resultsElement) {
-            resultsElement.classList.remove('hidden');
+        // Defensive fallback (should not be needed when calculators module is present)
+        if (!totalInvested) {
+            const monthlyRate = expectedReturn / 100 / 12;
+            const months = years * 12;
+            totalInvested = monthlyInvestment * months;
+            if (monthlyRate === 0) {
+                futureValue = totalInvested;
+            } else {
+                futureValue = monthlyInvestment * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+            }
+            returns = futureValue - totalInvested;
         }
+
+        // Update results
+        document.getElementById('etf-future-value').textContent = `€${Math.round(futureValue).toLocaleString()}`;
+        document.getElementById('etf-total-invested').textContent = `€${Math.round(totalInvested).toLocaleString()}`;
+        document.getElementById('etf-total-return').textContent = `€${Math.round(returns).toLocaleString()}`;
+        document.getElementById('etf-results').classList.remove('hidden');
+    }
+
+    calculateFIRE() {
+        const currentAge = parseInt(document.getElementById('fire-current-age').value) || 0;
+        const targetAge = parseInt(document.getElementById('fire-target-age').value) || 0;
+        const monthlyExpenses = parseFloat(document.getElementById('fire-monthly-expenses').value) || 0;
+        const currentSavings = parseFloat(document.getElementById('fire-current-savings').value) || 0;
+        const monthlySavings = parseFloat(document.getElementById('fire-monthly-savings').value) || 0;
+        const expectedReturn = parseFloat(document.getElementById('fire-return-rate').value) || 4; // Conservative 4% rule
+
+        if (!currentAge || !targetAge || !monthlyExpenses || !monthlySavings) {
+            alert('Vul alle velden in voor een FIRE berekening');
+            return;
+        }
+
+        // Calculate required nest egg using 4% rule
+        const yearlyExpenses = monthlyExpenses * 12;
+        const requiredNestEgg = yearlyExpenses * 25; // 4% rule = multiply yearly expenses by 25
+
+        // Calculate how long it will take to reach the nest egg
+        // Prefer the pure function from src/calculators.js when available
+        let yearsToFI;
+        if (typeof window !== 'undefined' && window.Calculators && typeof window.Calculators.calculateYearsToTarget === 'function') {
+            yearsToFI = window.Calculators.calculateYearsToTarget(currentSavings, monthlySavings, requiredNestEgg, expectedReturn);
+        } else if (typeof require === 'function') {
+            try {
+                const calc = require('./src/calculators');
+                if (calc && typeof calc.calculateYearsToTarget === 'function') {
+                    yearsToFI = calc.calculateYearsToTarget(currentSavings, monthlySavings, requiredNestEgg, expectedReturn);
+                }
+            } catch (e) {
+                // ignore, will fall back to class helper
+            }
+        }
+        if (typeof yearsToFI !== 'number') {
+            yearsToFI = this.calculateYearsToTarget(currentSavings, monthlySavings, requiredNestEgg, expectedReturn);
+        }
+        const achievableAge = currentAge + yearsToFI;
+
+        // Update results
+        document.getElementById('fire-nest-egg').textContent = `€${Math.round(requiredNestEgg).toLocaleString()}`;
+        document.getElementById('fire-years-needed').textContent = Math.round(yearsToFI);
+        document.getElementById('fire-achievable-age').textContent = Math.round(achievableAge);
+        document.getElementById('fire-results').classList.remove('hidden');
+    }
+
+    calculateSavingsGoal() {
+        const targetAmount = parseFloat(document.getElementById('savings-target-amount').value) || 0;
+        const timeframe = parseInt(document.getElementById('savings-timeframe').value) || 0;
+        const currentSavings = parseFloat(document.getElementById('savings-current-amount').value) || 0;
+        const interestRate = parseFloat(document.getElementById('savings-interest-rate').value) || 1; // Default 1%
+
+        if (!targetAmount || !timeframe) {
+            alert('Voer een geldig doelbedrag en tijdsperiode in');
+            return;
+        }
+
+        // Calculate required monthly savings
+        // Prefer the pure function from src/calculators.js when available
+        let monthlyPayment = 0;
+        let totalInterest = 0;
+        if (typeof window !== 'undefined' && window.Calculators && typeof window.Calculators.calculateSavingsMonthly === 'function') {
+            const res = window.Calculators.calculateSavingsMonthly(targetAmount, timeframe, currentSavings, interestRate);
+            monthlyPayment = res.monthlyPayment || 0;
+            totalInterest = res.totalInterest || 0;
+        } else if (typeof require === 'function') {
+            try {
+                const calc = require('./src/calculators');
+                if (calc && typeof calc.calculateSavingsMonthly === 'function') {
+                    const res = calc.calculateSavingsMonthly(targetAmount, timeframe, currentSavings, interestRate);
+                    monthlyPayment = res.monthlyPayment || 0;
+                    totalInterest = res.totalInterest || 0;
+                }
+            } catch (e) {
+                // fallback to inline calculation below
+            }
+        }
+
+        // If calculators didn't provide a result, fallback to inline PMT
+        if (!monthlyPayment) {
+            const monthlyRate = interestRate / 100 / 12;
+            const months = timeframe * 12;
+            const amountNeeded = targetAmount - (currentSavings * Math.pow(1 + monthlyRate, months));
+            if (monthlyRate === 0) {
+                monthlyPayment = amountNeeded / months;
+            } else {
+                monthlyPayment = (amountNeeded * monthlyRate) / (Math.pow(1 + monthlyRate, months) - 1);
+            }
+            totalInterest = Math.round(targetAmount - currentSavings - (monthlyPayment * months));
+        }
+
+        // Update results
+        document.getElementById('savings-monthly-amount').textContent = `€${Math.round(monthlyPayment).toLocaleString()}`;
+        document.getElementById('savings-total-interest').textContent = `€${Math.round(totalInterest).toLocaleString()}`;
+        document.getElementById('savings-results').classList.remove('hidden');
+    }
+
+    // Simple debt calculation: sum debts and estimate months to payoff
+    calculateDebt() {
+        const amounts = Array.from(document.querySelectorAll('.debt-amount')).map(i => parseFloat(i.value) || 0);
+        const payments = Array.from(document.querySelectorAll('.debt-payment')).map(i => parseFloat(i.value) || 0);
+        const extraPayment = parseFloat(document.getElementById('extra-payment')?.value) || 0;
+        const totalElement = document.getElementById('total-debt');
+        const timeElement = document.getElementById('debt-free-time');
+        const resultsElement = document.getElementById('debt-results');
+
+        if (window && window.Calculators && typeof window.Calculators.calculateDebtSummary === 'function') {
+            const summary = window.Calculators.calculateDebtSummary(amounts, payments, extraPayment);
+            if (totalElement) totalElement.textContent = `€${Math.round(summary.totalDebt).toLocaleString('nl-BE')}`;
+            if (timeElement) timeElement.textContent = summary.monthsToPayoff === null ? 'Onbekend (geen betaling)' : `${summary.monthsToPayoff} maanden`;
+            if (resultsElement) resultsElement.classList.remove('hidden');
+            return;
+        }
+
+        // Fallback (previous inline logic)
+        const totalDebt = amounts.reduce((s, v) => s + v, 0);
+        const monthlyPayment = payments.reduce((s, v) => s + v, 0) + extraPayment;
+        if (totalElement) totalElement.textContent = `€${Math.round(totalDebt).toLocaleString('nl-BE')}`;
+        if (monthlyPayment <= 0) {
+            if (timeElement) timeElement.textContent = `Onbekend (geen betaling)`;
+            if (resultsElement) resultsElement.classList.remove('hidden');
+            return;
+        }
+        const months = Math.ceil(totalDebt / monthlyPayment);
+        if (timeElement) timeElement.textContent = `${months} maanden`;
+        if (resultsElement) resultsElement.classList.remove('hidden');
+    }
+
+    // Helper function for FIRE calculations
+    calculateYearsToTarget(currentSavings, monthlySavings, target, returnRate) {
+        const monthlyRate = returnRate / 100 / 12;
+        let balance = currentSavings;
+        let months = 0;
+
+        while (balance < target && months < 1200) { // Max 100 years
+            balance = balance * (1 + monthlyRate) + monthlySavings;
+            months++;
+        }
+
+        return months / 12;
     }
 
     renderResources() {
@@ -629,49 +671,95 @@ class BudgetApp {
 }
 
 // Global functions for HTML onclick handlers
+// Global functions for HTML onclick handlers (safe wrappers)
+function _missingAppWarn(fnName) {
+    console.warn(`window.app is not initialized - ${fnName}() call ignored`);
+}
+
 function showPage(pageId) {
-    if (window.app) {
-        window.app.showPage(pageId);
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.showPage(pageId);
     }
+    _missingAppWarn('showPage');
 }
 
 function closePhaseModal() {
-    if (window.app) {
-        window.app.closePhaseModal();
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.closePhaseModal();
     }
+    _missingAppWarn('closePhaseModal');
 }
 
 function closeTool(toolName) {
-    if (window.app) {
-        window.app.closeTool(toolName);
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.closeTool(toolName);
     }
+    _missingAppWarn('closeTool');
 }
 
 function calculateBudget() {
-    if (window.app) {
-        window.app.calculateBudget();
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.calculateBudget();
     }
+    _missingAppWarn('calculateBudget');
 }
 
 function calculateEmergencyFund() {
-    if (window.app) {
-        window.app.calculateEmergencyFund();
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.calculateEmergencyFund();
     }
+    _missingAppWarn('calculateEmergencyFund');
 }
 
 function resetProgress() {
-    if (window.app) {
-        window.app.resetProgress();
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.resetProgress();
     }
+    _missingAppWarn('resetProgress');
 }
 
 function exportProgress() {
-    if (window.app) {
-        window.app.exportProgress();
+    if (typeof window !== 'undefined' && window.app) {
+        return window.app.exportProgress();
     }
+    _missingAppWarn('exportProgress');
+}
+
+// Export BudgetApp for Node tests and attach to window in browser
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports.BudgetApp = BudgetApp;
+}
+
+if (typeof window !== 'undefined') {
+    window.BudgetApp = BudgetApp;
 }
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new BudgetApp();
+    // Add nav-link event listeners for navigation
+    document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+            window.app.showPage(btn.dataset.page);
+        });
+    });
+
+    // Bind calculator buttons in static modals
+    const budgetBtn = document.getElementById('calculate-budget');
+    if (budgetBtn) budgetBtn.addEventListener('click', () => window.app.calculateBudget());
+
+    const emergencyBtn = document.getElementById('calculate-emergency');
+    if (emergencyBtn) emergencyBtn.addEventListener('click', () => window.app.calculateEmergencyFund());
+
+    const etfBtn = document.getElementById('calculate-etf');
+    if (etfBtn) etfBtn.addEventListener('click', () => window.app.calculateETFPortfolio());
+
+    const fireBtn = document.getElementById('calculate-fire');
+    if (fireBtn) fireBtn.addEventListener('click', () => window.app.calculateFIRE());
+
+    const savingsBtn = document.getElementById('calculate-savings');
+    if (savingsBtn) savingsBtn.addEventListener('click', () => window.app.calculateSavingsGoal());
+
+    const debtBtn = document.getElementById('calculate-debt');
+    if (debtBtn) debtBtn.addEventListener('click', () => window.app.calculateDebt());
 });
